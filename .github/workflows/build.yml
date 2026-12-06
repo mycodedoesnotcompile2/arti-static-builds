@@ -173,11 +173,12 @@ jobs:
           - TARGET: armv7-linux-androideabi
             OS: ubuntu-latest
             CC_COMPILER: cross
-            
-          - TARGET: mips64el-unknown-linux-gnuabi64
-            OS: ubuntu-24.04
-            CC_PKG: gcc-mips64el-linux-gnuabi64 g++-mips64el-linux-gnuabi64 binutils-mips64el-linux-gnuabi64
-            CC_COMPILER: cross
+
+          # error[E0425]: cannot find value `SIGEMT` in module `c` | --> /cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.6/src/signal.rs:185:70
+          # - TARGET: mips64el-unknown-linux-gnuabi64
+          #   OS: ubuntu-24.04
+          #   CC_PKG: gcc-mips64el-linux-gnuabi64 g++-mips64el-linux-gnuabi64 binutils-mips64el-linux-gnuabi64
+          #   CC_COMPILER: cross
            
           - TARGET: mips64el-unknown-linux-muslabi64
             OS: ubuntu-latest
