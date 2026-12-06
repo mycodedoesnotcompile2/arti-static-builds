@@ -1,9 +1,9 @@
 name: Build binary
 
 on:
-  #workflow_dispatch
   schedule:
    - cron: '5 5 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -175,8 +175,8 @@ jobs:
             CC_COMPILER: cross
             
           - TARGET: mips64el-unknown-linux-gnuabi64
-            OS: ubuntu-latest
-            CC_PKG: gcc-mips64el-linux-gnuabi64 g++-mips64el-linux-gnuabi64
+            OS: ubuntu-24.04
+            CC_PKG: gcc-mips64el-linux-gnuabi64 g++-mips64el-linux-gnuabi64 binutils-mips64el-linux-gnuabi64
            
           - TARGET: mips64el-unknown-linux-muslabi64
             OS: ubuntu-latest
